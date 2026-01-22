@@ -1,0 +1,109 @@
+.sidebar {
+  width: 257px;
+  background-color: #7b9c98;
+
+  height: 100vh;
+  overflow-y: auto;
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding-top: 40px;
+  border-right:1px solid #adc2c1;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.logo {
+  width: 127px;
+  height: 86px;
+  background-color: #cfdddd;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -140px;
+}
+
+.sidebar-nav ul,
+.sidebar-section ul {
+  list-style: none;
+}
+
+.sidebar-nav {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #adc2c1;
+  padding-bottom: 1.5rem;
+}
+
+.nav-list {
+  padding-left: 40px;
+}
+
+.sidebar-nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: medium;
+  display: block;
+  padding: 0.5rem 0;
+  transition: opacity 0.2s;
+}
+
+.sidebar-nav a:hover {
+  opacity: 0.8;
+}
+
+.sidebar-section {
+  margin-bottom: 1.5rem;
+}
+.sidebar-section.contact-section {
+  border-top:1px solid #adc2c1;
+  padding-top:32px;
+}
+
+.sidebar-section h3 {
+  font-size: 1rem;
+  color: #cfdddd;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  font-weight: 400;
+}
+
+.sidebar-section ul li {
+  margin-bottom: 0.5rem;
+}
+
+.sidebar-section a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.9rem;
+  display: block;
+  padding: 0.35rem 0;
+  transition: opacity 0.2s;
+}
+
+.sidebar-section a:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 150px;
+    padding: 1.5rem 1rem;
+  }
+
+  .sidebar-section h3 {
+    font-size: 0.7rem;
+  }
+
+  .sidebar-section a,
+  .sidebar-nav a {
+    font-size: 0.85rem;
+  }
+}

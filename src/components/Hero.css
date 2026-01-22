@@ -1,0 +1,44 @@
+.hero {
+  padding: 2.5rem 2rem;
+  margin-bottom: 3rem;
+  position: relative;
+  border-bottom: 1px solid #adc2c1;
+}
+
+.hero-content h1 {
+  font-size: 2rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 2.5rem;
+}
+
+.hero-content p {
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -2px;;
+  color: white;
+  
+}
+
+.hero-timestamp {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 2rem 1.5rem;
+  }
+
+  .hero-content p {
+    font-size: 1.5rem;
+  }
+
+  .hero-timestamp {
+    font-size: 0.8rem;
+  }
+}
