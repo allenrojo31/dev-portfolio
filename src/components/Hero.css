@@ -1,4 +1,7 @@
 .hero {
+  max-width: 1560px;
+  margin-inline: auto;
+  
   padding: 2.5rem 2rem;
   margin-bottom: 3rem;
   position: relative;
@@ -16,12 +19,9 @@
   font-size: 3rem;
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: -2px;;
+  letter-spacing: -2px;
   color: white;
-  
 }
-
-
 
 @media (max-width: 768px) {
   .hero {
@@ -31,6 +31,4 @@
   .hero-content p {
     font-size: 1.5rem;
   }
-
-
 }

@@ -1,12 +1,11 @@
 .sidebar {
-  width: 257px;
+  width: 260px;
   background-color: #7b9c98;
-
-  height: 100vh;
+  transition: width 0.3s ease;
+  height: 100%;
   overflow-y: auto;
-  position: fixed;
-  left: 0;
-  top: 0;
+  overflow-x: hidden;
+  flex-shrink: 0;
   padding-top: 40px;
   border-right: 1px solid #adc2c1;
 }
@@ -14,29 +13,34 @@
 .sidebar-header {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   margin-bottom: 2rem;
+  
 }
 
 .logo {
-  width: 127px;
+  width: 120px;
+  padding-left: 20px;
   height: 86px;
   background-color: #cfdddd;
-  border-radius: 8px;
+  border-radius: 0 8px 8px 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin-left: -140px;
+  justify-content: flex-start;
+  margin-left: 0px;
+  transition: margin-left 0.3s ease;
 }
 
 .button-list {
   padding-left: 40px;
+  list-style: none;
 }
 .cv-button {
-  margin-bottom:24px;
+  margin-bottom: 24px;
 }
 .sidebar-nav ul,
-.sidebar-section ul {
+.sidebar-section ul,
+.sidebar-content ul {
   list-style: none;
 }
 
@@ -48,7 +52,7 @@
 
 .nav-list {
   padding-left: 40px;
-  margin-bottom:40px;
+  margin-bottom: 40px;
 }
 
 .sidebar-nav a {
@@ -117,18 +121,106 @@
   opacity: 0.8;
 }
 
-@media (max-width: 768px) {
+.hamburger {
+  display: none;
+  flex-direction: column;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  margin:8px;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  gap: 6px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger:hover span {
+  background-color: #cfdddd;
+}
+
+.close-button {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  background: none;
+  border: none;
+  font-size: 2.5rem;
+  color: white;
+  cursor: pointer;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.close-button:hover {
+  color: #cfdddd;
+}
+
+.hamburger {
+  display: none;
+}
+
+.sidebar-content {
+  display: block;
+}
+
+.sidebar-menu {
+  display: none;
+}
+
+.sidebar-menu.open {
+  display: flex;
+}
+
+@media (max-width: 1024px) {
   .sidebar {
-    width: 150px;
-    padding: 1.5rem 1rem;
+    width: 100%;
+    height: auto;
+    padding-top: 20px;
+    overflow-y: visible;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid #adc2c1;
+    position: relative;
   }
 
-  .sidebar-section h3 {
-    font-size: 0.7rem;
+  .hamburger {
+    display: flex;
   }
 
-  .sidebar-section a,
-  .sidebar-nav a {
-    font-size: 0.85rem;
+  .sidebar-content {
+    display: none;
+  }
+
+  .sidebar-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #7b9c98;
+    flex-direction: column;
+    z-index: 1000;
+    overflow-y: auto;
+    padding-top: 80px;
+    padding-left: 40px;
+  }
+
+  .sidebar-menu.open {
+    display: flex;
   }
 }

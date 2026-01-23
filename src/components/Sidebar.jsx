@@ -5,6 +5,8 @@ import { projects } from "../data/projects";
 
 export default function Sidebar({ onSelectProject }) {
   const [isCVModalOpen, setIsCVModalOpen] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isNavOpen, setIsNavOpen] = useState(false);
 
   const handleProjectClick = (projectId) => {
     const project = projects.find((p) => p.id === projectId);
@@ -13,10 +15,18 @@ export default function Sidebar({ onSelectProject }) {
     }
   };
 
+  const handleLogoClick = () => {
+    setIsCollapsed(!isCollapsed);
+  };
+
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar ${isCollapsed ? "collapsed" : ""}`}>
       <div className="sidebar-header">
-        <div className="logo">
+        <div
+          className="logo"
+          onClick={handleLogoClick}
+          style={{ cursor: "pointer" }}
+        >
           <svg
             width="70"
             height="67"
@@ -52,9 +62,14 @@ export default function Sidebar({ onSelectProject }) {
             </defs>
           </svg>
         </div>
+        <button className="hamburger" onClick={() => setIsNavOpen(!isNavOpen)}>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
 
-      <nav className="sidebar-nav">
+      <div className="sidebar-content">
         <ul className="button-list">
           <li>
             <button onClick={() => onSelectProject(null)} className="cv-button">
@@ -70,88 +85,191 @@ export default function Sidebar({ onSelectProject }) {
             </button>
           </li>
         </ul>
-      </nav>
 
-      <CVModal isOpen={isCVModalOpen} onClose={() => setIsCVModalOpen(false)} />
+        <CVModal
+          isOpen={isCVModalOpen}
+          onClose={() => setIsCVModalOpen(false)}
+        />
 
-      <section className="sidebar-section">
-        <ul className="nav-list">
-          <h3>WEB</h3>
+        <section className="sidebar-section">
+          <ul className="nav-list">
+            <h3>WEB</h3>
+            <li>
+              <button
+                onClick={() => handleProjectClick(1)}
+                className="project-button"
+              >
+                Asana Clone
+              </button>
+            </li>
+            <li>
+              <button
+                onClick={() => handleProjectClick(2)}
+                className="project-button"
+              >
+                Controller Configurator
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <section className="sidebar-section">
+          <ul className="nav-list">
+            <h3>DESIGN</h3>
+            <li>
+              <button
+                onClick={() => handleProjectClick(3)}
+                className="project-button"
+              >
+                JBECP
+              </button>
+            </li>
+            <li>
+              <button
+                onClick={() => handleProjectClick(4)}
+                className="project-button"
+              >
+                RetroGrade
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <section className="sidebar-section">
+          <ul className="nav-list">
+            <h3>OTHERS</h3>
+            <li>
+              <button
+                onClick={() => handleProjectClick(4)}
+                className="project-button"
+              >
+                RetroGrade Studio
+              </button>
+            </li>
+            <li>
+              <button
+                onClick={() => handleProjectClick(5)}
+                className="project-button"
+              >
+                3D Works | Portfolio
+              </button>
+            </li>
+          </ul>
+        </section>
+
+        <section className="sidebar-section contact-section">
+          <ul className="nav-list">
+            <h3>CONTACT</h3>
+
+            <li>
+              <a href="https://www.linkedin.com/in/allenrojo">LinkedIn</a>
+            </li>
+            <li>
+              <a href="https://github.com/allenrojo">GitHub</a>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <div className={`sidebar-menu ${isNavOpen ? "open" : ""}`}>
+        <button className="close-button" onClick={() => setIsNavOpen(false)}>
+          ✕
+        </button>
+        <ul className="button-list">
           <li>
-            <button
-              onClick={() => handleProjectClick(1)}
-              className="project-button"
-            >
-              Asana Clone
+            <button onClick={() => onSelectProject(null)} className="cv-button">
+              Home
             </button>
           </li>
           <li>
             <button
-              onClick={() => handleProjectClick(2)}
-              className="project-button"
+              onClick={() => setIsCVModalOpen(true)}
+              className="cv-button"
             >
-              Controller Configurator
+              CV
             </button>
           </li>
         </ul>
-      </section>
 
-      <section className="sidebar-section">
-        <ul className="nav-list">
-          <h3>DESIGN</h3>
-          <li>
-            <button
-              onClick={() => handleProjectClick(3)}
-              className="project-button"
-            >
-              JBECP
-            </button>
-          </li>
-          <li>
-            <button
-              onClick={() => handleProjectClick(4)}
-              className="project-button"
-            >
-              RetroGrade
-            </button>
-          </li>
-        </ul>
-      </section>
+        <section className="sidebar-section">
+          <ul className="nav-list">
+            <h3>WEB</h3>
+            <li>
+              <button
+                onClick={() => handleProjectClick(1)}
+                className="project-button"
+              >
+                Asana Clone
+              </button>
+            </li>
+            <li>
+              <button
+                onClick={() => handleProjectClick(2)}
+                className="project-button"
+              >
+                Controller Configurator
+              </button>
+            </li>
+          </ul>
+        </section>
 
-      <section className="sidebar-section">
-        <ul className="nav-list">
-          <h3>OTHERS</h3>
-          <li>
-            <button
-              onClick={() => handleProjectClick(4)}
-              className="project-button"
-            >
-              RetroGrade Studio
-            </button>
-          </li>
-          <li>
-            <button
-              onClick={() => handleProjectClick(5)}
-              className="project-button"
-            >
-              3D Works | Portfolio
-            </button>
-          </li>
-        </ul>
-      </section>
+        <section className="sidebar-section">
+          <ul className="nav-list">
+            <h3>DESIGN</h3>
+            <li>
+              <button
+                onClick={() => handleProjectClick(3)}
+                className="project-button"
+              >
+                JBECP
+              </button>
+            </li>
+            <li>
+              <button
+                onClick={() => handleProjectClick(4)}
+                className="project-button"
+              >
+                RetroGrade
+              </button>
+            </li>
+          </ul>
+        </section>
 
-      <section className="sidebar-section contact-section">
-        <ul className="nav-list">
-          <h3>CONTACT</h3>
+        <section className="sidebar-section">
+          <ul className="nav-list">
+            <h3>OTHERS</h3>
+            <li>
+              <button
+                onClick={() => handleProjectClick(4)}
+                className="project-button"
+              >
+                RetroGrade Studio
+              </button>
+            </li>
+            <li>
+              <button
+                onClick={() => handleProjectClick(5)}
+                className="project-button"
+              >
+                3D Works | Portfolio
+              </button>
+            </li>
+          </ul>
+        </section>
 
-          <li>
-            <a href="https://www.linkedin.com/in/allenrojo">LinkedIn</a>
-          </li>
-          <li>
-            <a href="https://github.com/allenrojo">GitHub</a>
-          </li>
-        </ul>
-      </section>
+        <section className="sidebar-section contact-section">
+          <ul className="nav-list">
+            <h3>CONTACT</h3>
+
+            <li>
+              <a href="https://www.linkedin.com/in/allenrojo">LinkedIn</a>
+            </li>
+            <li>
+              <a href="https://github.com/allenrojo">GitHub</a>
+            </li>
+          </ul>
+        </section>
+      </div>
     </aside>
   );
 }

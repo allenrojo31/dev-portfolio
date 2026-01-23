@@ -11,22 +11,24 @@ function App() {
 
   return (
     <div className="app">
-      <Sidebar onSelectProject={setSelectedProject} />
       <div className="main-layout">
-        <main className="main-content">
-          {selectedProject ? (
-            <ProjectDetail
-              project={selectedProject}
-              onClose={() => setSelectedProject(null)}
-            />
-          ) : (
-            <>
-              <Hero />
-              <Gallery onSelectProject={setSelectedProject} />
-            </>
-          )}
-        </main>
-        <Footer />
+        <Sidebar onSelectProject={setSelectedProject} />
+        <div className="content-wrapper">
+          <main className="main-content">
+            {selectedProject ? (
+              <ProjectDetail
+                project={selectedProject}
+                onClose={() => setSelectedProject(null)}
+              />
+            ) : (
+              <>
+                <Hero />
+                <Gallery onSelectProject={setSelectedProject} />
+              </>
+            )}
+          </main>
+          <Footer />
+        </div>
       </div>
     </div>
   );
