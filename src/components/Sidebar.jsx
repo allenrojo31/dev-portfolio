@@ -141,14 +141,12 @@ export default function Sidebar({ onSelectProject }) {
       <section className="sidebar-section contact-section">
         <ul className="nav-list">
           <h3>CONTACT</h3>
+          
           <li>
-            <a href="mailto:email@example.com">Mail</a>
+            <a href="https://www.linkedin.com/in/allenrojo">LinkedIn</a>
           </li>
           <li>
-            <a href="#linkedin">LinkedIn</a>
-          </li>
-          <li>
-            <a href="#github">GitHub</a>
+            <a href="https://github.com/allenrojo">GitHub</a>
           </li>
         </ul>
       </section>
