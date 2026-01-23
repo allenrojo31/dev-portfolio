@@ -1,6 +1,10 @@
 import "./Sidebar.css";
+import { useState } from "react";
+import CVModal from "./CVModal";
 
 export default function Sidebar() {
+  const [isCVModalOpen, setIsCVModalOpen] = useState(false);
+
   return (
     <aside className="sidebar">
       <div className="sidebar-header">
@@ -48,13 +52,17 @@ export default function Sidebar() {
             <a href="#about">About</a>
           </li>
           <li>
-            <a href="#cv">CV</a>
-          </li>
-          <li>
-            <a href="#cv">CV</a>
+            <button 
+              onClick={() => setIsCVModalOpen(true)}
+              className="cv-button"
+            >
+              CV
+            </button>
           </li>
         </ul>
       </nav>
+
+      <CVModal isOpen={isCVModalOpen} onClose={() => setIsCVModalOpen(false)} />
 
       <section className="sidebar-section">
         <ul className="nav-list">

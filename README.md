@@ -48,10 +48,3 @@ This project is configured for deployment on Vercel. Connect your repository to 
 ├── package.json
 └── vercel.json         (Vercel configuration)
 ```
-
-## Next Steps
-
-- Add your bio and projects to `App.jsx`
-- Create reusable components in `src/components/`
-- Add routing with `react-router-dom` if needed
-- Customize the styling in `App.css`

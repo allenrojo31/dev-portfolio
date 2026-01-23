@@ -8,6 +8,7 @@
   display: flex;
   justify-content: space-between;
   padding:4rem 2rem ;
+  color:#50605E;
 }
 .footer-logo {
     overflow: hidden;
@@ -18,7 +19,7 @@
 }
 
 .footer-text a {
-  color: #666;
+  color: #50605E;
   text-decoration: none;
   transition: color 0.2s;
 }

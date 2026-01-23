@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-content">
         <div className="footer-text">
-          <p>&copy; 2026. All rights reserved.</p>
+          <p>&copy; 2026. Allen Rojo</p>
           <a href="#privacy">Privacy</a>
           <a href="#terms">Terms</a>
         </div>

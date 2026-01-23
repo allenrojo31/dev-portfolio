@@ -1,0 +1,117 @@
+.cv-button {
+  background: none;
+  border: none;
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: white;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cv-button:hover {
+  opacity: 0.7;
+}
+
+.cv-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.637);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.cv-modal-content {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.389);
+  width: 90%;
+  max-width: 900px;
+  height: 90vh;
+  max-height: 800px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.cv-modal-close {
+  position: absolute;
+  top: -12px;
+  right: -24px;
+  background: #7b9c98;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: #50605e;
+  z-index: 10;
+  padding: 12px;
+  border-radius: 999px;
+  transition: color 0.3s ease;
+}
+
+.cv-modal-close svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+.cv-modal-close:hover {
+  color: #000;
+}
+
+.cv-download-btn {
+  background-color: #7b9c98;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+}
+
+.cv-download-btn:hover {
+  background-color: #6a8a87;
+}
+
+.cv-preview-container {
+  flex: 1;
+  overflow: hidden;
+}
+
+.cv-preview {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .cv-modal-content {
+    width: 95%;
+    max-height: 85vh;
+  }
+
+  .cv-modal-header {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .cv-modal-header h2 {
+    font-size: 20px;
+  }
+
+  .cv-download-btn {
+    width: 100%;
+  }
+}
