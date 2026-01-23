@@ -55,9 +55,11 @@ export default function Sidebar({ onSelectProject }) {
       </div>
 
       <nav className="sidebar-nav">
-        <ul className="nav-list">
+        <ul className="button-list">
           <li>
-            <a href="#about">About</a>
+            <button onClick={() => onSelectProject(null)} className="cv-button">
+              Home
+            </button>
           </li>
           <li>
             <button
@@ -141,7 +143,7 @@ export default function Sidebar({ onSelectProject }) {
       <section className="sidebar-section contact-section">
         <ul className="nav-list">
           <h3>CONTACT</h3>
-          
+
           <li>
             <a href="https://www.linkedin.com/in/allenrojo">LinkedIn</a>
           </li>

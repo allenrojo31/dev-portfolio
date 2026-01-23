@@ -1,36 +1,7 @@
 import "./Hero.css";
-import { useState, useEffect } from "react";
 
 export default function Hero() {
-  const [dateTime, setDateTime] = useState("");
 
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-
-      const day = now
-        .toLocaleString("en-US", {
-          timeZone: "Asia/Manila",
-          weekday: "long",
-        })
-        .toUpperCase();
-
-      const time = now.toLocaleString("en-US", {
-        timeZone: "Asia/Manila",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      });
-
-      setDateTime(`${day} ${time} MNL`);
-    };
-
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
   
   return (
     <section className="hero">
@@ -45,7 +16,7 @@ export default function Hero() {
           and smooth user experiences.
         </p>
       </div>
-      <div className="hero-timestamp">{dateTime}</div>
+      
     </section>
   );
 }

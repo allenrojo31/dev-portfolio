@@ -21,13 +21,7 @@
   
 }
 
-.hero-timestamp {
-  position: absolute;
-  top: 2rem;
-  right: 2rem;
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.7);
-}
+
 
 @media (max-width: 768px) {
   .hero {
@@ -38,7 +32,5 @@
     font-size: 1.5rem;
   }
 
-  .hero-timestamp {
-    font-size: 0.8rem;
-  }
+
 }
