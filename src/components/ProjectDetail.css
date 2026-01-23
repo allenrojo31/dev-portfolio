@@ -2,7 +2,7 @@
   max-width: 1560px;
   margin-inline: auto;
   padding: 2.5rem 12rem;
-  
+
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -115,7 +115,7 @@
     grid-template-columns: 1fr;
   }
 
-  .project-detail-main {
+  .project-detail {
     padding: 20px;
   }
 
@@ -131,8 +131,4 @@
     flex-direction: column;
   }
 
-  .btn-primary,
-  .btn-secondary {
-    width: 100%;
-  }
 }
