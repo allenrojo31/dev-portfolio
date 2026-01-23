@@ -1,9 +1,17 @@
 import "./Sidebar.css";
 import { useState } from "react";
 import CVModal from "./CVModal";
+import { projects } from "../data/projects";
 
-export default function Sidebar() {
+export default function Sidebar({ onSelectProject }) {
   const [isCVModalOpen, setIsCVModalOpen] = useState(false);
+
+  const handleProjectClick = (projectId) => {
+    const project = projects.find((p) => p.id === projectId);
+    if (project) {
+      onSelectProject(project);
+    }
+  };
 
   return (
     <aside className="sidebar">
@@ -52,7 +60,7 @@ export default function Sidebar() {
             <a href="#about">About</a>
           </li>
           <li>
-            <button 
+            <button
               onClick={() => setIsCVModalOpen(true)}
               className="cv-button"
             >
@@ -68,10 +76,20 @@ export default function Sidebar() {
         <ul className="nav-list">
           <h3>WEB</h3>
           <li>
-            <a href="#project">Asana Clone</a>
+            <button
+              onClick={() => handleProjectClick(1)}
+              className="project-button"
+            >
+              Asana Clone
+            </button>
           </li>
           <li>
-            <a href="#project">Controller Configurator</a>
+            <button
+              onClick={() => handleProjectClick(2)}
+              className="project-button"
+            >
+              Controller Configurator
+            </button>
           </li>
         </ul>
       </section>
@@ -80,10 +98,20 @@ export default function Sidebar() {
         <ul className="nav-list">
           <h3>DESIGN</h3>
           <li>
-            <a href="#project">Asana Clone</a>
+            <button
+              onClick={() => handleProjectClick(3)}
+              className="project-button"
+            >
+              JBECP
+            </button>
           </li>
           <li>
-            <a href="#project">Controller Configurator</a>
+            <button
+              onClick={() => handleProjectClick(4)}
+              className="project-button"
+            >
+              RetroGrade
+            </button>
           </li>
         </ul>
       </section>
@@ -92,10 +120,20 @@ export default function Sidebar() {
         <ul className="nav-list">
           <h3>OTHERS</h3>
           <li>
-            <a href="#project">RetroGrade Studio</a>
+            <button
+              onClick={() => handleProjectClick(4)}
+              className="project-button"
+            >
+              RetroGrade Studio
+            </button>
           </li>
           <li>
-            <a href="#project">3D Works | Portfolio</a>
+            <button
+              onClick={() => handleProjectClick(5)}
+              className="project-button"
+            >
+              3D Works | Portfolio
+            </button>
           </li>
         </ul>
       </section>

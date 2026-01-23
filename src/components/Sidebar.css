@@ -8,7 +8,7 @@
   left: 0;
   top: 0;
   padding-top: 40px;
-  border-right:1px solid #adc2c1;
+  border-right: 1px solid #adc2c1;
 }
 
 .sidebar-header {
@@ -62,8 +62,8 @@
   margin-bottom: 1.5rem;
 }
 .sidebar-section.contact-section {
-  border-top:1px solid #adc2c1;
-  padding-top:32px;
+  border-top: 1px solid #adc2c1;
+  padding-top: 32px;
 }
 
 .sidebar-section h3 {
@@ -89,6 +89,24 @@
 }
 
 .sidebar-section a:hover {
+  opacity: 0.8;
+}
+
+.project-button {
+  background: none;
+  border: none;
+  color: white;
+  text-decoration: none;
+  font-size: 0.9rem;
+  display: block;
+  padding: 0.35rem 0;
+  transition: opacity 0.2s;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+
+.project-button:hover {
   opacity: 0.8;
 }
 

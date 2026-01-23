@@ -1,17 +1,30 @@
 import "./App.css";
+import { useState } from "react";
 import Sidebar from "./components/Sidebar";
 import Hero from "./components/Hero";
 import Gallery from "./components/Gallery";
 import Footer from "./components/Footer";
+import ProjectDetail from "./components/ProjectDetail";
 
 function App() {
+  const [selectedProject, setSelectedProject] = useState(null);
+
   return (
     <div className="app">
-      <Sidebar />
+      <Sidebar onSelectProject={setSelectedProject} />
       <div className="main-layout">
         <main className="main-content">
-          <Hero />
-          <Gallery />
+          {selectedProject ? (
+            <ProjectDetail
+              project={selectedProject}
+              onClose={() => setSelectedProject(null)}
+            />
+          ) : (
+            <>
+              <Hero />
+              <Gallery onSelectProject={setSelectedProject} />
+            </>
+          )}
         </main>
         <Footer />
       </div>
