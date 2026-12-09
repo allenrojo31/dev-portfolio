@@ -15,7 +15,7 @@ export default function Gallery() {
           >
             <div className="gallery-image-container">
               <img
-                src={`/images/${project.galleryImage}.png`}
+                src={`/images/${project.galleryImage}.webp`}
                 alt={project.title}
                 className="gallery-image"
               />

@@ -31,6 +31,7 @@
 .gallery-image-container {
   flex: 1;
   overflow: hidden;
+  background: #6a8a87;
 }
 .gallery-image {
   width: 100%;
