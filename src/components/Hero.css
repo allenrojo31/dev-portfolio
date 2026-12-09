@@ -16,11 +16,56 @@
 }
 
 .hero-content p {
-  font-size: 3rem;
+  font-size: 2.25rem;
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: -1px;
   color: white;
+}
+
+.hero-text {
+  position: relative;
+}
+
+.hero-text-sizer {
+  visibility: hidden;
+}
+
+.hero-text-typed {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background: white;
+  animation: hero-caret-blink 0.9s steps(1) infinite;
+}
+
+@keyframes hero-caret-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 @media (max-width: 768px) {
@@ -29,6 +74,6 @@
   }
 
   .hero-content p {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
   }
 }

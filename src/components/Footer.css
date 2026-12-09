@@ -11,7 +11,7 @@
 .footer-logo {
     overflow: hidden;
 }
-.footer-logo svg {
+.footer-logo img {
     object-fit: contain;
     width:100%;
     height:auto;

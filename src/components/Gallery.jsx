@@ -1,16 +1,17 @@
 import "./Gallery.css";
+import { Link } from "react-router-dom";
 import { projects } from "../data/projects";
 
-export default function Gallery({ onSelectProject }) {
+export default function Gallery() {
   return (
     <section className="gallery">
       <div className="gallery-grid">
-        {projects.map((project, index) => (
-          <div
-            key={index}
+        {projects.map((project) => (
+          <Link
+            key={project.id}
+            to={`/project/${project.id}`}
             className="gallery-item"
             style={{ gridRow: `span ${project.span}` }}
-            onClick={() => onSelectProject(project)}
           >
             <div className="gallery-image-container">
               <img
@@ -23,7 +24,7 @@ export default function Gallery({ onSelectProject }) {
               <h3>{project.title}</h3>
               <span className="year">{project.year}</span>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </section>

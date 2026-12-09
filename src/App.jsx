@@ -1,5 +1,5 @@
 import "./App.css";
-import { useState } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Sidebar from "./components/Sidebar";
 import Hero from "./components/Hero";
 import Gallery from "./components/Gallery";
@@ -7,25 +7,25 @@ import Footer from "./components/Footer";
 import ProjectDetail from "./components/ProjectDetail";
 
 function App() {
-  const [selectedProject, setSelectedProject] = useState(null);
-
   return (
     <div className="app">
       <div className="main-layout">
-        <Sidebar onSelectProject={setSelectedProject} />
+        <Sidebar />
         <div className="content-wrapper">
           <main className="main-content">
-            {selectedProject ? (
-              <ProjectDetail
-                project={selectedProject}
-                onClose={() => setSelectedProject(null)}
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <>
+                    <Hero />
+                    <Gallery />
+                  </>
+                }
               />
-            ) : (
-              <>
-                <Hero />
-                <Gallery onSelectProject={setSelectedProject} />
-              </>
-            )}
+              <Route path="/project/:id" element={<ProjectDetail />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
           </main>
           <Footer />
         </div>

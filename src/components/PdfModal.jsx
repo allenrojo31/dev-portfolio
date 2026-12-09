@@ -1,35 +1,34 @@
-import React from "react";
 import ReactDOM from "react-dom";
-import "./CVModal.css";
+import "./PdfModal.css";
 
-export default function CVModal({ isOpen, onClose }) {
+export default function PdfModal({
+  isOpen,
+  onClose,
+  pdfPath,
+  title,
+  downloadName,
+}) {
   if (!isOpen) return null;
-
-  const cvPath = "/pdf/cv.pdf"; // PDF is in public/fonts/
 
   const handleDownload = () => {
     const link = document.createElement("a");
-    link.href = cvPath;
-    link.download = "AllenRojo_CV.pdf";
+    link.href = pdfPath;
+    link.download = downloadName;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   };
 
   return ReactDOM.createPortal(
-    <div className="cv-modal-overlay" onClick={onClose}>
-      <div className="cv-modal-content" onClick={(e) => e.stopPropagation()}>
-        <button className="cv-modal-close" onClick={onClose}>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+    <div className="pdf-modal-overlay" onClick={onClose}>
+      <div className="pdf-modal-content" onClick={(e) => e.stopPropagation()}>
+        <button className="pdf-modal-close" onClick={onClose}>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="SVGRepo_bgCarrier" strokeWidth="0"></g>
             <g
               id="SVGRepo_tracerCarrier"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             ></g>
             <g id="SVGRepo_iconCarrier">
               {" "}
@@ -41,12 +40,15 @@ export default function CVModal({ isOpen, onClose }) {
           </svg>
         </button>
 
-        <div className="cv-preview-container">
-          <iframe
-            src={cvPath}
-            className="cv-preview"
-            title="CV Preview"
-          ></iframe>
+        <div className="pdf-modal-header">
+          <span className="pdf-modal-title">{title}</span>
+          <button className="cv-download-btn" onClick={handleDownload}>
+            Download
+          </button>
+        </div>
+
+        <div className="pdf-preview-container">
+          <iframe src={pdfPath} className="pdf-preview" title={title}></iframe>
         </div>
       </div>
     </div>,

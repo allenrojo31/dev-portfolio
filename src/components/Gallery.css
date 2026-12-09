@@ -15,12 +15,18 @@
 
 .gallery-item {
   cursor: pointer;
+  text-decoration: none;
   transition:
     transform 0.3s ease,
     filter 0.3s ease;
   display: flex;
   flex-direction: column;
   height: 100%; /* fill the grid cell */
+}
+
+.gallery-item:focus-visible {
+  outline: 2px solid #cfdddd;
+  outline-offset: 4px;
 }
 .gallery-image-container {
   flex: 1;
