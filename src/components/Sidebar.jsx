@@ -1,5 +1,5 @@
 import "./Sidebar.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import PdfModal from "./PdfModal";
 import { projects, projectCategories } from "../data/projects";
@@ -56,7 +56,7 @@ function NavContent({ onNavigate, onOpenCV }) {
             <a href="https://www.linkedin.com/in/allenrojo">LinkedIn</a>
           </li>
           <li>
-            <a href="https://github.com/allenrojo">GitHub</a>
+            <a href="https://github.com/allenrojo31">GitHub</a>
           </li>
         </ul>
       </section>
@@ -68,6 +68,22 @@ export default function Sidebar() {
   const [isPdfOpen, setIsPdfOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isNavOpen, setIsNavOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = isNavOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isNavOpen]);
+
+  useEffect(() => {
+    if (!isNavOpen) return;
+    const handleKeydown = (event) => {
+      if (event.key === "Escape") setIsNavOpen(false);
+    };
+    window.addEventListener("keydown", handleKeydown);
+    return () => window.removeEventListener("keydown", handleKeydown);
+  }, [isNavOpen]);
 
   return (
     <aside className={`sidebar ${isCollapsed ? "collapsed" : ""}`}>
@@ -84,7 +100,13 @@ export default function Sidebar() {
             height="67"
           />
         </div>
-        <button className="hamburger" onClick={() => setIsNavOpen(!isNavOpen)}>
+        <button
+          className={`hamburger ${isNavOpen ? "open" : ""}`}
+          onClick={() => setIsNavOpen(!isNavOpen)}
+          aria-label={isNavOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isNavOpen}
+          aria-controls="mobile-menu"
+        >
           <span></span>
           <span></span>
           <span></span>
@@ -95,10 +117,10 @@ export default function Sidebar() {
         <NavContent onOpenCV={() => setIsPdfOpen(true)} />
       </div>
 
-      <div className={`sidebar-menu ${isNavOpen ? "open" : ""}`}>
-        <button className="close-button" onClick={() => setIsNavOpen(false)}>
-          ✕
-        </button>
+      <div
+        className={`sidebar-menu ${isNavOpen ? "open" : ""}`}
+        id="mobile-menu"
+      >
         <NavContent
           onNavigate={() => setIsNavOpen(false)}
           onOpenCV={() => setIsPdfOpen(true)}
